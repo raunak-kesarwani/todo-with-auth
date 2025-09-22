@@ -6,9 +6,67 @@ Sign Up - Todo App
 
 {% block extra_css %}
 <style>
+  .form-group {
+    position: relative;
+    margin-bottom: 1rem;
+  }
+  .form-input {
+    width: 100%;
+    padding: 1rem 0.75rem;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e2e8f0;
+    background-color: transparent;
+    transition: all 0.2s;
+  }
+  .form-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 1px #3b82f6;
+  }
+  .floating-label {
+    position: absolute;
+    left: 0.75rem;
+    top: 1rem;
+    font-size: 1rem;
+    color: #64748b;
+    pointer-events: none;
+    transition: all 0.2s ease-out;
+    background-color: transparent;
+    padding: 0 0.25rem;
+  }
   .form-input:focus ~ .floating-label,
   .form-input:not(:placeholder-shown) ~ .floating-label {
-    @apply transform -translate-y-6 scale-75 text-primary;
+    top: -0.5rem;
+    left: 0.75rem;
+    font-size: 0.875rem;
+    color: #3b82f6;
+    background-color: white;
+  }
+  .dark .form-input:focus ~ .floating-label,
+  .dark .form-input:not(:placeholder-shown) ~ .floating-label {
+    background-color: #1f2937;
+  }
+  .eye-button {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0.25rem;
+    color: #64748b;
+    cursor: pointer;
+  }
+  .error-message {
+    color: #ef4444;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+  }
+  @media (max-width: 768px) {
+    .dark-mode-toggle {
+      top: auto;
+      bottom: 5rem;
+      right: 1rem;
+    }
   }
 </style>
 {% endblock %}
