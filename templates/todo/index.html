@@ -113,7 +113,7 @@
       >
         <div class="flex items-center space-x-4">
           <button
-            onclick="window.location.href='{% url 'complete_task' i.id %}'"
+            onclick="window.location.href="{% url 'complete_task' i.id %}""
             class="w-6 h-6 rounded-full border-2 border-gray-300 dark:border-gray-600 flex items-center justify-center hover:border-primary dark:hover:border-primary transition-colors focus:outline-none {% if i.complete %}bg-primary border-primary{% endif %}"
           >
             {% if i.complete %}
